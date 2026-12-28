@@ -2,22 +2,6 @@
 
 Shorten UI copy and fix interaction bugs without changing your design. Works with Claude Code and Codex.
 
-## Demo
-
-Orbit Studio is a fictional team invitation page. The original has invented metrics, fake live activity, jargon-filled controls, and a success message that appears before an invite exists. A fresh Codex session received only the original page, the installed skill, and a request for a full UX pass.
-
-### Before
-
-![Original invitation page with invented metrics, generic success feedback, and unclear controls.](demo/before.png)
-
-### After
-
-![The same invitation page with plain labels, real sample counts, and distinct invitation statuses.](demo/after.png)
-
-The session kept the stylesheet and layout structure. It renamed the actions, replaced invented metrics with sample counts, kept drafts through refreshes, and blocked duplicate sends while a request was pending.
-
-Download either HTML file to try the interaction locally. The demo uses sample data and cannot send email. [Before HTML](demo/before.html) · [After HTML](demo/after.html)
-
 ## Install
 
 ```sh
