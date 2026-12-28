@@ -1,43 +1,40 @@
 ---
 name: ui-ux-unslop
-description: Unslop an existing interface, flow, or UI copy. Use when asked to remove AI-sounding wording, clarify actions and errors, or fix interaction friction while preserving the product's visual design. Supports focused edits and read-only UX reviews.
+description: Unslop an existing interface, flow, or UI copy. Review or fix generic wording, confusing actions, misleading feedback, inconsistent behavior, and lost input while preserving the visual design. Use for a full UX pass, a focused fix, or customer-facing strings.
 license: MIT
 ---
 
 # UI/UX Unslop
 
-Keep the design. Help someone finish the task with fewer words and fewer surprises.
+Keep the design intact. Make the next action clear, keep work in progress safe, and use the fewest words that preserve meaning.
 
-## Set the boundary
+## Choose the scope
 
-- Work on the requested screen, flow, or strings. When the user names a specific issue, fix only that issue. Preserve working copy, recovery instructions, and behavior elsewhere in the flow.
-- For a review, return findings only. For supplied copy, return ready-to-use replacements in the same order, preserving keys and variables. For an implementation request, make the smallest useful patch.
-- Treat the existing appearance as fixed. Preserve colors, fonts, type scale, spacing, dimensions, layout, breakpoints, borders, corners, shadows, imagery, icons, motion, and component variants. Keep the same visual hierarchy and brand voice. Leave styles, design tokens, theme settings, and shared defaults alone.
-- Check indirect changes too. Removing a wrapper, swapping a component, hiding a badge, or lengthening a label can move controls. If a fix needs a design change, leave it out and briefly flag the specific user impact. Continue with independent fixes. A request to “unslop” or “polish” grants no permission to restyle.
-- If only a screenshot is available, limit findings to what it shows. If no target is identifiable, ask for the screen, file, or text.
+- **Full pass.** For “unslop this screen” or a general UX audit, read [all 40 checks](references/checks.md), [task and state tests](references/interaction.md), and [copy examples](references/copy.md) before editing. Work through every check against the target. Internally distinguish verified, needs work, irrelevant, and unknown. A missing state is unknown until inspected. Do not dump the checklist into the reply.
+- **Focused fix.** Trace the reported issue and its immediate consequences. Read the corresponding checks and the relevant reference. Leave unrelated copy, flows, and recovery instructions alone.
+- **Copy only.** Read [copy examples](references/copy.md). Return final strings in the requested format, language, and order. Keep keys, variables, markup, plurals, escaping, and meaning. No commentary unless requested.
+- **Review only** overrides editing in every scope. With a screenshot, describe only visible evidence. With code and a request to fix it, make the smallest effective changes. If no target is identifiable, ask for the screen, file, or text.
 
-## Follow the task
+## Preserve the existing design
 
-Trace what the person sees, chooses, and gets back. Check the actual action, data source, and nearby product conventions before editing. Prioritize misleading claims, lost input, accidental actions, and blocked recovery over cosmetic preferences.
+Take the supplied design as the baseline, including quirks that give it character. Record the current controls, their order and position, layout at relevant widths, and the visual states the product already uses. Compare matching states using available evidence.
 
-Choose the simplest way to deliver the answer **within the current UI**. A comparison may need consistent units in the existing rows. An estimate may need the total to update as quantity changes. A saved setting may already speak for itself. Reuse the controls and platform behavior the product already has.
+Keep fonts, weights, sizes, colors, spacing, widths, breakpoints, density, borders, corners, shadows, gradients, imagery, icons, motion, and hierarchy. Leave styles, tokens, class lists, component variants, and shared defaults alone. No new library or design system. Preserve the product's voice.
 
-For a full pass or a tricky case, consult the relevant sections of [40 checks](references/checks.md). Each is a question to investigate. Skip anything without a concrete cost to the user.
+A fix may change words, accessible semantics, event handling, or which **existing** state is shown when the underlying facts change. A failed save can use the existing error state. A misleading button can say what it actually does. Preserve business rules, permissions, consent, and intentional repeat actions.
 
-## Write for the person using it
+Check indirect drift. A removed helper, swapped component, new disabled style, longer label, hidden icon, or missing wrapper can change the design without a stylesheet edit. If a change needs a new visual treatment, changes composition, or displaces another control, withhold that part. State the observed problem and smallest design decision needed. Finish independent fixes. A general request for polish never authorizes a redesign.
 
-Write the shortest accurate copy that stands on its own in context. Match the audience, locale, and product vocabulary. Read it as someone who has never seen the code or the team chat.
+## Work from the user's task
 
-- Lead with the object or action. Prefer “Send estimate” to “Continue” when the button sends it.
-- Cut filler, repeated instructions, promotional claims, implementation details, and explanations of design decisions. Keep essential limits, costs, consent, deadlines, and irreversible consequences.
-- If the remedy makes the problem clear, give just the remedy. “Choose a PDF up to 25 MB” covers a size error in one line. Otherwise name the known problem and the next step. Suggest a retry only when safe.
-- Read the label, message, and action together. Say each fact once. Cut preambles, recaps, and team notes.
-- Preserve accessible names, interpolation, plural forms, and translation conventions. Check that the visible label and accessible name still agree.
+1. **Find the decision.** Identify what the person needs to know, compare, change, or confirm. Trace the handler and data source. Compare a working sibling flow. Preserve intentional differences. Verify accepted types, missing values, and units before changing validation. Avoid assuming a control's label is true.
+2. **Use the existing surface.** A readable value may suffice. For a comparison, use consistent units in existing rows. For a changing quantity, update the existing total from the same state. For a changed document, preserve the selected version and reading position. Never invent calculations, statuses, proof, or controls to make a screen seem useful.
+3. **Test the transition.** Follow entry, action, waiting, success, failure, retry, and return where applicable. Delay a secondary result. Change a value before it arrives. Check the latest choice still wins. Keep working controls available independently of unrelated requests.
+4. **Cut the words.** Read title, field, hint, action, and feedback together. Say each fact once. When an adjacent button names the remedy, the error can give just the constraint. Use language the customer would use. Preserve numbers, units, deadlines, fees, irreversible effects, and a real recovery path. Remove internal reasons, marketing filler, and explanations of obvious controls. Stop when deleting another word would change the decision.
+5. **Prioritize consequences.** Fix misleading commitments, data loss, blocked access, and incorrect feedback first. Then address unnecessary effort and redundant words. Leave harmless stylistic preferences alone. A good screen may need zero edits.
 
-## Fix and verify
+## Verify before handing back
 
-Keep useful content available as data arrives. Preserve user edits, focus, selection, and scroll through updates. Wire pending, success, and failure feedback to real outcomes. Scope a duplicate-submit guard to the pending operation. Preserve intentional repeat actions after success unless the product defines a one-time action. Keep existing permissions, confirmations, and business rules intact.
-
-Check the affected path and a relevant failure or edge case using permitted tools. Compare the patch with the original structure and styling. Where render comparisons are available, check matching states at narrow and wide widths for wrapping, clipping, and movement. If a string no longer fits, shorten it or flag it. Never resize the UI to fit the copy.
-
-Return only what the recipient needs. For copy, give the final words. For reviews, name the location, visible problem, and smallest fix in priority order. For edits, briefly state the result and checks, including any meaningful limit. Omit internal reasoning, process notes, and the checklist. If nothing needs changing, say so.
+- Compare the diff against the baseline, including structure and unrelated strings. Exercise the original failure and a successful path with safe test data. Check pending repeat clicks, legitimate retries, and deliberate repeat actions when relevant. Avoid real purchases, sends, or deletions.
+- With permitted rendering tools or supplied captures, compare identical data and states at narrow and wide widths. Check line breaks, adjacent targets, clipping, scroll, and long translations. Shorten or hold a risky string instead of resizing the UI. When rendering is unavailable, compare source and tests and disclose that visual fit remains unverified. Never claim pixel equality from a code diff.
+- For reviews, give the highest-impact findings first. Aim for one line per issue with a location, observable effect, and precise fix. Separate any findings that require a design decision. For edits, state what changed, what was checked, and any material limitation. Use customer-readable language. Keep process notes, internal reasoning, scores, and source IDs out of the UI and the reply.
