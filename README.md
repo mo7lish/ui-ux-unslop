@@ -2,8 +2,6 @@
 
 Shorten UI copy and fix interaction bugs without changing your design. Works with Claude Code and Codex.
 
-![The same upload panel before and after. A vague error and retry button become a 25 MB limit and a button to choose another PDF.](examples/upload.svg)
-
 ## Install
 
 ```sh
