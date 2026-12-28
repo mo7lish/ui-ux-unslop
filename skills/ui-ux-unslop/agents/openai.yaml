@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Unslop"
+  short_description: "Fix UX friction while keeping the existing design"
+  default_prompt: "Use $ui-ux-unslop to improve this flow while preserving its visual design."
