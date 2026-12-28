@@ -4,6 +4,14 @@ An agent skill that shortens copy, clarifies actions, and fixes interaction bugs
 
 ![The same upload panel before and after. A vague error and retry button become a 25 MB limit and a button to choose another PDF.](examples/upload.svg)
 
+## Install
+
+```sh
+npx skills add mo7lish/ui-ux-unslop
+```
+
+Run this from your project. Add `-g` to install across projects. [Skills CLI documentation](https://skills.sh/docs/cli)
+
 ## Try it
 
 **Claude Code**
@@ -25,16 +33,6 @@ For a review, ask for “review only.” For copy, paste the strings and get the
 Your colors, fonts, spacing, layout, icons, effects, motion, and component styles. If a fix would change the design, the agent flags it for review. It also keeps working behavior, accessibility cues, and essential details such as limits and costs.
 
 [Read the skill](skills/ui-ux-unslop/SKILL.md) · [Browse the 40 checks](skills/ui-ux-unslop/references/checks.md)
-
-## Install from a local copy
-
-From your project, pass the path to this repository to the [skills CLI](https://skills.sh/docs/cli). For example, if the two folders are side by side, run
-
-```sh
-npx skills add ../ui-ux-unslop --skill ui-ux-unslop
-```
-
-Select your agent. Add `-g` to use the skill across projects. The installed skill contains only Markdown and agent metadata.
 
 ## Credits
 
